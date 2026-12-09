@@ -26,6 +26,10 @@ Optional:
         - fsx (optional, block):
             - file_system_id (required)
             - mount_point (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -56,6 +60,11 @@ EOT
         mount_point    = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
